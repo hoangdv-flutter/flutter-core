@@ -89,11 +89,17 @@ class ScreenTemplate extends StatelessWidget {
 
   final Color backgroundColor;
 
+  /// `false` ⇒ không chừa vùng thanh home ở đáy: nội dung chạy tới mép dưới,
+  /// màn tự đệm bằng `MediaQuery.paddingOf(context).bottom` (danh sách cuộn
+  /// cộng vào đệm đáy, nút ghim đáy bọc `SafeArea(top: false)`).
+  final bool safeAreaBottom;
+
   const ScreenTemplate(
       {super.key,
       required this.child,
       this.additionBackground = const [],
-      this.backgroundColor = Colors.white});
+      this.backgroundColor = Colors.white,
+      this.safeAreaBottom = true});
 
   @override
   Widget build(BuildContext context) {
@@ -104,7 +110,7 @@ class ScreenTemplate extends StatelessWidget {
         ),
       ),
       ...additionBackground,
-      SafeArea(child: child),
+      SafeArea(bottom: safeAreaBottom, child: child),
     ]);
   }
 }
